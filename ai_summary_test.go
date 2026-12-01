@@ -41,11 +41,17 @@ func TestSummarizeSingleRequest(t *testing.T) {
 		var req struct {
 			Input        string `json:"input"`
 			Instructions string `json:"instructions"`
+			PromptCacheOptions struct {
+				Mode string `json:"mode"`
+			} `json:"prompt_cache_options"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			t.Errorf("API入力を読み取れません: %v", err)
 			http.Error(w, "invalid JSON", http.StatusBadRequest)
 			return
+		}
+		if req.PromptCacheOptions.Mode != "explicit" {
+			t.Error("要約の暗黙キャッシュが無効化されていません")
 		}
 		want := fmt.Sprintf("タイトル: 記事\n原文URL: https://example.com/article\n本文:\n%s", truncateSummaryBody(long))
 		if req.Input != want {

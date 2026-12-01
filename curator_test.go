@@ -200,8 +200,33 @@ func testAI(t *testing.T) (*AI, *int, *int) {
 		case "/decisions":
 			decisions++
 			b, _ := io.ReadAll(r.Body)
-			if !strings.Contains(string(b), "本文") {
-				t.Error("判定に本文がありません")
+			var req struct {
+				Input []struct {
+					Role    string          `json:"role"`
+					Content json.RawMessage `json:"content"`
+				} `json:"input"`
+				PromptCacheOptions struct {
+					Mode string `json:"mode"`
+				} `json:"prompt_cache_options"`
+			}
+			if err := json.Unmarshal(b, &req); err != nil {
+				t.Errorf("判定リクエストが不正です: %v", err)
+			} else if len(req.Input) != 2 || req.Input[0].Role != "developer" || req.Input[1].Role != "user" || req.PromptCacheOptions.Mode != "explicit" {
+				t.Error("判定の入力またはキャッシュ設定が不正です")
+			} else {
+				var parts []struct {
+					Text                  string `json:"text"`
+					PromptCacheBreakpoint struct {
+						Mode string `json:"mode"`
+					} `json:"prompt_cache_breakpoint"`
+				}
+				if err := json.Unmarshal(req.Input[0].Content, &parts); err != nil || len(parts) != 1 || !strings.Contains(parts[0].Text, "非公開判定") || parts[0].PromptCacheBreakpoint.Mode != "explicit" {
+					t.Error("固定の評価基準のキャッシュ境界が不正です")
+				}
+				var article string
+				if err := json.Unmarshal(req.Input[1].Content, &article); err != nil || !strings.Contains(article, "本文") {
+					t.Error("判定にキャッシュ対象外の記事本文がありません")
+				}
 			}
 			fmt.Fprint(w, `{"answers":[{"type":"score","name":"interest","score":1.5,"confidence":0.9}]}`)
 		case "/responses":
