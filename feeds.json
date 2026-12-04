@@ -153,6 +153,11 @@
     "mode": "select"
   },
   {
+    "name": "Filippo Valsorda",
+    "url": "https://words.filippo.io/rss/",
+    "mode": "select"
+  },
+  {
     "name": "NGINX Community Blog",
     "url": "https://blog.nginx.org/feed",
     "mode": "select"
