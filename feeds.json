@@ -55,8 +55,8 @@
     "mode": "all"
   },
   {
-    "name": "Google Online Security Blog",
-    "url": "https://feeds.feedburner.com/GoogleOnlineSecurityBlog",
+    "name": "Google Security Blog",
+    "url": "https://blog.google/security/rss/",
     "mode": "select"
   },
   {
@@ -150,11 +150,6 @@
   {
     "name": "Spotify Engineering",
     "url": "https://engineering.atspotify.com/feed/",
-    "mode": "select"
-  },
-  {
-    "name": "Filippo Valsorda",
-    "url": "https://words.filippo.io/rss/",
     "mode": "select"
   },
   {
