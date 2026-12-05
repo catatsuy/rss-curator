@@ -76,18 +76,18 @@ func newAI() (*AI, error) {
 	}
 	return a, nil
 }
-func scoreDecision(d *openai.Decision, threshold float64) (bool, error) {
+func scoreDecision(d *openai.Decision, threshold float64) (bool, float64, error) {
 	if d == nil || len(d.Answers) != 1 {
-		return false, fmt.Errorf("興味判定の回答数が不正です")
+		return false, 0, fmt.Errorf("興味判定の回答数が不正です")
 	}
 	switch v := d.Answers[0].AsAny().(type) {
 	case openai.DecisionAnswerScore:
 		if !v.JSON.Score.Valid() || math.IsNaN(v.Score) || v.Score < 0 {
-			return false, fmt.Errorf("興味判定のスコアが不正です")
+			return false, 0, fmt.Errorf("興味判定のスコアが不正です")
 		}
-		return v.Score >= threshold, nil
+		return v.Score >= threshold, v.Score, nil
 	default:
-		return false, fmt.Errorf("興味判定が拒否、または想定外の型でした")
+		return false, 0, fmt.Errorf("興味判定が拒否、または想定外の型でした")
 	}
 }
 
@@ -139,7 +139,7 @@ func apiError(name string, err error) error {
 	}
 	return fmt.Errorf("%sの通信に失敗しました（エラー型: %s）", name, strings.Join(types, " → "))
 }
-func (a *AI) interest(ctx context.Context, article Article, intro string) (bool, error) {
+func (a *AI) interest(ctx context.Context, article Article, intro string) (bool, float64, error) {
 	// Decisions APIではquestionsはキャッシュ対象外なので、固定の評価基準を共有入力の先頭に置く。
 	d, e := a.client.Decisions.New(ctx, openai.DecisionNewParams{
 		Model: a.interestModel,
@@ -172,15 +172,14 @@ func (a *AI) interest(ctx context.Context, article Article, intro string) (bool,
 		}}},
 	})
 	if e != nil {
-		return false, apiError("Decisions API", e)
+		return false, 0, apiError("Decisions API", e)
 	}
-	accepted, e := scoreDecision(d, a.threshold)
+	accepted, score, e := scoreDecision(d, a.threshold)
 	if e != nil {
-		return false, e
+		return false, 0, e
 	}
-	score := d.Answers[0].AsAny().(openai.DecisionAnswerScore).Score
 	slog.Info("興味判定", "url", safeArticleURL(article.URL), "model", a.interestModel, "score", score, "threshold", a.threshold, "accepted", accepted, "input_tokens", d.Usage.InputTokens, "cached_tokens", d.Usage.InputTokensDetails.CachedTokens, "cache_write_tokens", d.Usage.InputTokensDetails.CacheWriteTokens)
-	return accepted, nil
+	return accepted, score, nil
 }
 
 // 要約に渡す本文は先頭48,000バイトまでとし、UTF-8文字の途中では切らない。

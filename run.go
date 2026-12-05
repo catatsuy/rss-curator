@@ -198,7 +198,7 @@ func (r *runner) save() error {
 	}
 	return nil
 }
-func (r *runner) emit(a Article, source, id, summary string) error {
+func (r *runner) emit(a Article, source, id, summary string, score *float64) error {
 	if strings.TrimSpace(a.Title) == "" {
 		a.Title = a.URL
 	}
@@ -207,7 +207,11 @@ func (r *runner) emit(a Article, source, id, summary string) error {
 		e.Path = filepath.Join("pending", id+".md")
 		body := "# " + strings.Join(strings.Fields(a.Title), " ") + "\n\n原文URL: " + a.URL + "\n"
 		if !a.PDF && !a.Paper {
-			body += "\n情報源: " + source + "\n\n" + summary + "\n"
+			body += "\n情報源: " + source + "\n"
+			if score != nil {
+				body += fmt.Sprintf("score: %g\n", *score)
+			}
+			body += "\n" + summary + "\n"
 		}
 		if err := atomicWrite(filepath.Join(r.output, e.Path), []byte(body)); err != nil {
 			return err
@@ -250,7 +254,7 @@ func (r *runner) processWithContent(ctx context.Context, source, mode, raw, titl
 			return nil
 		}
 		r.claimed[id] = true
-		return r.emit(Article{Title: title, URL: u}, source, id, "")
+		return r.emit(Article{Title: title, URL: u}, source, id, "", nil)
 	}
 	if u, err := normalize(raw); err == nil && r.state.Fetch[hash(u)].FailureNoticePending {
 		return r.notifyFetchFailure(u)
@@ -310,11 +314,14 @@ func (r *runner) processWithContent(ctx context.Context, source, mode, raw, titl
 			return nil
 		}
 		accepted := true
+		var score *float64
 		if mode == "select" && !a.PDF && !a.Paper {
-			accepted, e = r.ai.interest(ctx, a, intro)
+			var value float64
+			accepted, value, e = r.ai.interest(ctx, a, intro)
 			if e != nil {
 				return e
 			}
+			score = &value
 		}
 		if !accepted {
 			r.state.Processed[id] = time.Now().UTC()
@@ -326,7 +333,7 @@ func (r *runner) processWithContent(ctx context.Context, source, mode, raw, titl
 					return e
 				}
 			}
-			if e = r.emit(a, source, id, summary); e != nil {
+			if e = r.emit(a, source, id, summary, score); e != nil {
 				return e
 			}
 			r.claimed[id] = true

@@ -118,7 +118,7 @@ func TestScoreDecision(t *testing.T) {
 		if e := json.Unmarshal([]byte(tc.raw), &d); e != nil {
 			t.Fatal(e)
 		}
-		got, e := scoreDecision(&d, 0.8)
+		got, _, e := scoreDecision(&d, 0.8)
 		if got != tc.want || (e != nil) != tc.fail {
 			t.Fatalf("判定結果: %v %v", got, e)
 		}
@@ -278,6 +278,13 @@ func TestModesDedupAndAck(t *testing.T) {
 			if !strings.Contains(string(b), "# タイトル") || !strings.Contains(string(b), u) {
 				t.Fatal(string(b))
 			}
+			if mode == "select" {
+				if !strings.Contains(string(b), "情報源: 情報源\nscore: 1.5\n\n") {
+					t.Fatalf("スコアが投稿本文にありません: %s", b)
+				}
+			} else if strings.Contains(string(b), "score:") {
+				t.Fatalf("判定していない記事にスコアがあります: %s", b)
+			}
 			if e := ack(r.statePath, id); e != nil {
 				t.Fatal(e)
 			}
@@ -295,7 +302,7 @@ func TestModesDedupAndAck(t *testing.T) {
 	}
 	r := testRunner(t, nil)
 	a := Article{Title: "PDFのタイトル", URL: "https://example.com/paper.pdf", PDF: true}
-	if e := r.emit(a, "", hash(a.URL), ""); e != nil {
+	if e := r.emit(a, "", hash(a.URL), "", nil); e != nil {
 		t.Fatal(e)
 	}
 	b, _ := os.ReadFile(filepath.Join(r.output, r.manifest.Articles[0].Path))
@@ -593,7 +600,7 @@ func TestAPIErrorsDoNotExposeInputs(t *testing.T) {
 	defer srv.Close()
 	a := &AI{client: openai.NewClient(option.WithBaseURL(srv.URL+"/"), option.WithAPIKey("secret"), option.WithMaxRetries(0)), interestModel: "gpt-6-luna", summaryModel: "gpt-6.1-sol"}
 	article := Article{Title: "テスト", URL: "https://example.com/", Markdown: "本文"}
-	_, interestErr := a.interest(context.Background(), article, "")
+	_, _, interestErr := a.interest(context.Background(), article, "")
 	_, summaryErr := a.summarize(context.Background(), article)
 	for _, e := range []error{interestErr, summaryErr} {
 		if e == nil || !strings.Contains(e.Error(), "401") || strings.Contains(e.Error(), "非公開") || strings.Contains(e.Error(), "secret") {

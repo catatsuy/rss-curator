@@ -19,7 +19,7 @@ func TestInterestDecisionLog(t *testing.T) {
 	for _, threshold := range []float64{0.8, 1.6} {
 		logs.Reset()
 		ai.threshold = threshold
-		accepted, err := ai.interest(context.Background(), article, "PRIVATE_INTRO")
+		accepted, score, err := ai.interest(context.Background(), article, "PRIVATE_INTRO")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -27,7 +27,7 @@ func TestInterestDecisionLog(t *testing.T) {
 		if err := json.Unmarshal(logs.Bytes(), &record); err != nil {
 			t.Fatal(err)
 		}
-		if record["msg"] != "興味判定" || record["score"] != 1.5 || record["threshold"] != threshold || record["accepted"] != accepted || accepted != (threshold <= 1.5) || record["model"] != ai.interestModel || record["url"] != "https://example.com/article" {
+		if record["msg"] != "興味判定" || record["score"] != score || score != 1.5 || record["threshold"] != threshold || record["accepted"] != accepted || accepted != (threshold <= 1.5) || record["model"] != ai.interestModel || record["url"] != "https://example.com/article" {
 			t.Fatalf("unexpected decision log: %v", record)
 		}
 		for _, secret := range []string{"PRIVATE_", ai.interestPrompt, ai.summaryPrompt} {
