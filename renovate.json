@@ -3,6 +3,7 @@
   "extends": [
     "config:recommended"
   ],
+  "postUpdateOptions": ["gomodTidy"],
   "automerge": true,
   "automergeType": "pr",
   "platformAutomerge": false
