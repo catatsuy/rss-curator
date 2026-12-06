@@ -4,7 +4,7 @@ go 1.27.2
 
 require (
 	github.com/mackee/go-readability v0.3.1
-	github.com/mmcdole/gofeed v1.5.0
+	github.com/mmcdole/gofeed v1.6.0
 	github.com/openai/openai-go/v3 v3.111.0
 	github.com/openai/openai-go/v4 v4.3.0
 	github.com/refraction-networking/utls v1.8.2
