@@ -1,5 +1,25 @@
 [
   {
+    "name": "Anthropic News",
+    "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml",
+    "mode": "select"
+  },
+  {
+    "name": "Anthropic Research",
+    "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml",
+    "mode": "select"
+  },
+  {
+    "name": "Apple Security Research",
+    "url": "https://security.apple.com/blog/feed.rss",
+    "mode": "select"
+  },
+  {
+    "name": "WebKit Blog",
+    "url": "https://webkit.org/feed/",
+    "mode": "select"
+  },
+  {
     "name": "Anthropic Engineering",
     "url": "https://raw.githubusercontent.com/taobojlen/anthropic-rss-feed/main/anthropic_engineering_rss.xml",
     "mode": "select"
