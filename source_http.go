@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"golang.org/x/net/html"
 )
 

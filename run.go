@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"golang.org/x/net/html"
 )
 
@@ -119,21 +119,19 @@ func readFeedResponse(resp *http.Response) (*gofeed.Feed, error) {
 	if isBotChallenge(resp, doc) {
 		return nil, errBotChallenge
 	}
-	f, e := gofeed.NewParser().ParseString(string(b))
+	f, e := gofeed.ParseString(string(b))
 	if e != nil {
 		return nil, fmt.Errorf("RSS / Atomを解析できません")
 	}
 	return f, nil
 }
 func itemDate(i *gofeed.Item) time.Time {
-	if i.PublishedParsed != nil {
-		return *i.PublishedParsed
+	if !i.Published.IsZero() {
+		return i.Published
 	}
-	if i.UpdatedParsed != nil {
-		return *i.UpdatedParsed
-	}
-	return time.Time{}
+	return i.Updated
 }
+
 // RSSに相対URLが含まれる場合、フィードの公開URLを基準に解決する。
 // パース不能なURLやHTTP以外の絶対URLは変更せず、後段のnormalizeで拒否する。
 func resolveFeedLink(base, raw string) string {
@@ -154,13 +152,14 @@ func resolveFeedLink(base, raw string) string {
 func resolveFeedItemLinks(f Feed, item *gofeed.Item) {
 	// linkを省略し、URLとして使えるGUIDだけを指定するRSSもある。
 	if strings.TrimSpace(item.Link) == "" {
-		guid := strings.TrimSpace(item.GUID)
+		guid := strings.TrimSpace(item.ID)
 		if strings.HasPrefix(guid, "/") || strings.HasPrefix(guid, "https://") || strings.HasPrefix(guid, "http://") {
 			item.Link = guid
 		}
 	}
 	item.Link = resolveFeedLink(f.URL, item.Link)
-	for _, enclosure := range item.Enclosures {
+	for i := range item.Enclosures {
+		enclosure := &item.Enclosures[i]
 		enclosure.URL = resolveFeedLink(f.URL, enclosure.URL)
 	}
 }
@@ -170,8 +169,8 @@ func itemKeys(f Feed, i *gofeed.Item) []string {
 	if u, e := normalize(i.Link); e == nil {
 		keys = append(keys, hash(u))
 	}
-	if i.GUID != "" {
-		keys = append(keys, hash(f.URL+"\n"+i.GUID))
+	if i.ID != "" {
+		keys = append(keys, hash(f.URL+"\n"+i.ID))
 	}
 	return keys
 }
@@ -415,15 +414,16 @@ func runWithDelivery(ctx context.Context, config, statePath, output string, dry 
 			slog.Error("RSSの処理に失敗しました", "情報源", f.Name, "エラー", e)
 			continue
 		}
-		for _, item := range feed.Items {
-			resolveFeedItemLinks(f, item)
+		for i := range feed.Items {
+			resolveFeedItemLinks(f, &feed.Items[i])
 		}
-		sort.SliceStable(feed.Items, func(i, j int) bool { return itemDate(feed.Items[i]).After(itemDate(feed.Items[j])) })
+		sort.SliceStable(feed.Items, func(i, j int) bool { return itemDate(&feed.Items[i]).After(itemDate(&feed.Items[j])) })
 		first := !s.Initialized[hash(f.URL)]
 		unique := map[string]bool{}
 		count := 0
 		var targets []*gofeed.Item
-		for _, item := range feed.Items {
+		for i := range feed.Items {
+			item := &feed.Items[i]
 			if !f.includes(item.Link) {
 				continue
 			}
