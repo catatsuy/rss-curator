@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/openai/openai-go/v3"
-	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v4"
+	"github.com/openai/openai-go/v4/option"
 )
 
 func mustWrite(t *testing.T, p, s string) {
@@ -194,7 +194,7 @@ func TestFeedParsingAndDiscovery(t *testing.T) {
 func testAI(t *testing.T) (*AI, *int, *int) {
 	t.Helper()
 	decisions, summaries := 0, 0
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		switch r.URL.Path {
 		case "/decisions":
@@ -238,7 +238,7 @@ func testAI(t *testing.T) (*AI, *int, *int) {
 		}
 	}))
 	t.Cleanup(srv.Close)
-	a := &AI{client: openai.NewClient(option.WithBaseURL(srv.URL+"/"), option.WithAPIKey("test"), option.WithMaxRetries(0)), interestModel: "gpt-6-luna", summaryModel: "gpt-6.1-sol", interestPrompt: "非公開判定", summaryPrompt: "非公開要約", threshold: 0.8, levels: []openai.DecisionNewParamsQuestionScoreLevel{{Label: "低"}, {Label: "高"}}}
+	a := &AI{client: openai.NewClient(option.WithBaseURL(srv.URL+"/"), option.WithHTTPClient(srv.Client()), option.WithAPIKey("test"), option.WithMaxRetries(0)), interestModel: "gpt-6-luna", summaryModel: "gpt-6.1-sol", interestPrompt: "非公開判定", summaryPrompt: "非公開要約", threshold: 0.8, levels: []openai.DecisionNewParamsQuestionScoreLevel{{Label: "低"}, {Label: "高"}}}
 	return a, &decisions, &summaries
 }
 func testRunner(t *testing.T, a *AI) *runner {
@@ -592,13 +592,13 @@ func TestDigestSkippedBaseline(t *testing.T) {
 }
 
 func TestAPIErrorsDoNotExposeInputs(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(401)
 		fmt.Fprint(w, `{"error":{"message":"非公開プロンプトとAPIキーを含むエラー","type":"invalid_request_error"}}`)
 	}))
 	defer srv.Close()
-	a := &AI{client: openai.NewClient(option.WithBaseURL(srv.URL+"/"), option.WithAPIKey("secret"), option.WithMaxRetries(0)), interestModel: "gpt-6-luna", summaryModel: "gpt-6.1-sol"}
+	a := &AI{client: openai.NewClient(option.WithBaseURL(srv.URL+"/"), option.WithHTTPClient(srv.Client()), option.WithAPIKey("secret"), option.WithMaxRetries(0)), interestModel: "gpt-6-luna", summaryModel: "gpt-6.1-sol"}
 	article := Article{Title: "テスト", URL: "https://example.com/", Markdown: "本文"}
 	_, _, interestErr := a.interest(context.Background(), article, "")
 	_, summaryErr := a.summarize(context.Background(), article)

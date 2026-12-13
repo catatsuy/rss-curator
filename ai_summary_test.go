@@ -10,8 +10,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/openai/openai-go/v3"
-	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v4"
+	"github.com/openai/openai-go/v4/option"
 )
 
 func TestTruncateSummaryBody(t *testing.T) {
@@ -31,7 +31,7 @@ func TestTruncateSummaryBody(t *testing.T) {
 func TestSummarizeSingleRequest(t *testing.T) {
 	long := strings.Repeat("a", summaryInputLimit-1) + "日本語" + strings.Repeat("b", summaryInputLimit)
 	calls := 0
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/responses" {
 			t.Errorf("想定外のAPIパス: %s", r.URL.Path)
 			http.NotFound(w, r)
@@ -47,7 +47,7 @@ func TestSummarizeSingleRequest(t *testing.T) {
 					PromptCacheBreakpoint json.RawMessage `json:"prompt_cache_breakpoint"`
 				} `json:"content"`
 			} `json:"input"`
-			Instructions string `json:"instructions"`
+			Instructions       string `json:"instructions"`
 			PromptCacheOptions struct {
 				Mode string `json:"mode"`
 			} `json:"prompt_cache_options"`
@@ -84,7 +84,7 @@ func TestSummarizeSingleRequest(t *testing.T) {
 	defer srv.Close()
 
 	a := &AI{
-		client:        openai.NewClient(option.WithBaseURL(srv.URL+"/"), option.WithAPIKey("test"), option.WithMaxRetries(0)),
+		client:        openai.NewClient(option.WithBaseURL(srv.URL+"/"), option.WithHTTPClient(srv.Client()), option.WithAPIKey("test"), option.WithMaxRetries(0)),
 		summaryModel:  "gpt-6.1-sol",
 		summaryPrompt: "要約プロンプト",
 	}
