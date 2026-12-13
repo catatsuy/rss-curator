@@ -9619,13 +9619,6 @@
       "last_attempt": "2026-11-16T23:15:19.54425002Z",
       "last_seen": "2026-11-16T23:15:19.54425002Z"
     },
-    "2ed5dc59f9acedfafc173886816074e2953d90e4a1f8cff47d31d17079a4d74d": {
-      "method": "ja4",
-      "attempts": 1,
-      "failures": 0,
-      "last_attempt": "2026-11-13T01:28:09.278111322Z",
-      "last_seen": "2026-11-13T01:28:09.278111322Z"
-    },
     "327d9fcd55a71dea526d08e364d7221573f1bc6b333aa77c73ffdf8e04bc0991": {
       "method": "ja4",
       "attempts": 1,
@@ -9725,13 +9718,6 @@
       "failures": 0,
       "last_attempt": "2026-11-14T03:32:17.884094065Z",
       "last_seen": "2026-11-14T03:32:17.884094065Z"
-    },
-    "94a16180ff49d053bf5a959f9cf7add5297681aec03785e2cf92e672ac16f67f": {
-      "method": "ja4",
-      "attempts": 1,
-      "failures": 0,
-      "last_attempt": "2026-11-13T01:28:10.700346839Z",
-      "last_seen": "2026-11-13T01:28:10.700346839Z"
     },
     "9d2115376ad599354957953db094d16a1a7c91351aeca303949622ba8dad699f": {
       "method": "ja4",
