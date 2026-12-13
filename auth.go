@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/openai/openai-go/v3/auth"
-	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v4/auth"
+	"github.com/openai/openai-go/v4/option"
 )
 
 // GitHubのOIDCトークンだけを取得する。OpenAIへの交換と有効期限管理はSDKが行う。

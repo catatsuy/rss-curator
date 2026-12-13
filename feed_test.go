@@ -9,8 +9,9 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 )
 
 func TestFeedPathSuffix(t *testing.T) {
@@ -88,13 +89,13 @@ func TestResolveFeedItemLinks(t *testing.T) {
 	feed := Feed{Name: "gVisor Blog", URL: "https://gvisor.dev/blog/index.xml"}
 	item := &gofeed.Item{
 		Link: "/blog/2026/11/12/checkpoint-restore",
-		GUID: "/blog/2026/11/12/checkpoint-restore",
-		Enclosures: []*gofeed.Enclosure{
+		ID:   "/blog/2026/11/12/checkpoint-restore",
+		Enclosures: []gofeed.Enclosure{
 			{URL: "/papers/checkpoint.pdf", Type: "application/pdf"},
 		},
 	}
 	previousKeys := itemKeys(feed, item)
-	if len(previousKeys) != 1 {
+	if len(previousKeys) != 1 || previousKeys[0] != hash(feed.URL+"\n"+item.ID) {
 		t.Fatal("相対URLに対してURLハッシュが生成されました", previousKeys)
 	}
 	resolveFeedItemLinks(feed, item)
@@ -111,12 +112,12 @@ func TestResolveFeedItemLinks(t *testing.T) {
 		t.Fatal("相対URLの解決が冪等ではありません")
 	}
 
-	withoutLink := &gofeed.Item{GUID: "/blog/2026/10/02/gvisor-cncf"}
+	withoutLink := &gofeed.Item{ID: "/blog/2026/10/02/gvisor-cncf"}
 	resolveFeedItemLinks(feed, withoutLink)
 	if withoutLink.Link != "https://gvisor.dev/blog/2026/10/02/gvisor-cncf" {
 		t.Fatal("URL形式のGUIDから記事リンクを補完できませんでした", withoutLink.Link)
 	}
-	opaqueGUID := &gofeed.Item{GUID: "opaque-entry-id"}
+	opaqueGUID := &gofeed.Item{ID: "opaque-entry-id"}
 	resolveFeedItemLinks(feed, opaqueGUID)
 	if opaqueGUID.Link != "" {
 		t.Fatal("識別子だけのGUIDを記事URLとして扱いました", opaqueGUID.Link)
@@ -154,6 +155,23 @@ func TestRunRelativeRSSLinks(t *testing.T) {
 	for i, entry := range manifest.Articles {
 		if entry.URL != expected[i] {
 			t.Errorf("article %d: URL = %q, want %q", i, entry.URL, expected[i])
+		}
+	}
+}
+
+func TestItemDate(t *testing.T) {
+	published := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
+	updated := published.Add(time.Hour)
+	for _, tc := range []struct {
+		item gofeed.Item
+		want time.Time
+	}{
+		{gofeed.Item{Published: published, Updated: updated}, published},
+		{gofeed.Item{Updated: updated}, updated},
+		{gofeed.Item{}, time.Time{}},
+	} {
+		if got := itemDate(&tc.item); !got.Equal(tc.want) {
+			t.Errorf("itemDate = %v, want %v", got, tc.want)
 		}
 	}
 }

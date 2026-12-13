@@ -4,7 +4,7 @@ import (
 	"context"
 	"strings"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 )
 
 func (r *runner) processFeedItem(ctx context.Context, f Feed, item *gofeed.Item, raw, mime string, keys []string) error {
