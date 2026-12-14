@@ -9668,13 +9668,6 @@
       "last_attempt": "2026-11-18T14:32:28.270838677Z",
       "last_seen": "2026-11-18T14:32:28.270838677Z"
     },
-    "6aaa53c7b029cc66c776a01f0885ac260dc30028f0e1f3ab686870b0e4de30ff": {
-      "method": "ja4",
-      "attempts": 1,
-      "failures": 0,
-      "last_attempt": "2026-11-13T17:23:29.338313486Z",
-      "last_seen": "2026-11-13T17:23:29.338313486Z"
-    },
     "7ce08d79d916157dceab616658b6789633efea27c9d5d8bf1a05a521234fc691": {
       "method": "ja4",
       "attempts": 1,
