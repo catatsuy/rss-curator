@@ -223,11 +223,6 @@
     "mode": "select"
   },
   {
-    "name": "vLLM Blog",
-    "url": "https://vllm.ai/blog/rss.xml",
-    "mode": "select"
-  },
-  {
     "name": "Qwen Blog",
     "url": "https://raw.githubusercontent.com/rockbenben/free-llm-intel/main/docs/feeds/llm-news-aliyun_qwen.xml",
     "mode": "select"
