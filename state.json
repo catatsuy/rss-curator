@@ -10259,6 +10259,15 @@
     "ff86ab42ec66162c6c0b74fa53e73a6ebb61aec38a36e7e9e2096486344ad199": "964e76903cf615e6513aff62e88f83ea30951d0b7cb6ec7ef26a504c81c8c736"
   },
   "fetch": {
+    "0362cab4a0fe57ad2cd573f585b0c1277c6cf87590364b75f934d809a35dd399": {
+      "method": "ja4",
+      "last_failure": "http_429",
+      "attempts": 1,
+      "failures": 1,
+      "last_attempt": "2026-12-17T23:04:54.97930711Z",
+      "next_attempt": "2026-12-18T00:04:54.97930711Z",
+      "last_seen": "2026-12-17T23:04:54.97930711Z"
+    },
     "081b434c98e3468c59a126cf11ead8ff402fc89a3c292235132aa8e3db41c7bc": {
       "method": "http",
       "attempts": 1,
@@ -10436,5 +10445,9 @@
       "last_attempt": "2026-11-18T04:42:38.384645092Z",
       "last_seen": "2026-11-18T04:42:38.384645092Z"
     }
+  },
+  "host_retry_after": {
+    "020fc60f70bc09ef4f116995a4002989a77787fb5a78291dcba1664584f2fc95": "2026-12-18T00:04:54.97930711Z",
+    "191347bfe55d0ca9a574db77bc8648275ce258461450e793528e0cc6d2dcf8f5": "2026-12-18T00:04:54.97930711Z"
   }
 }
