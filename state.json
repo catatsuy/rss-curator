@@ -10408,15 +10408,6 @@
       "stopped": true,
       "stop_reason": "no_article_content"
     },
-    "17b7a2b39f098895a2208f48f1507c3092e017b4481f6732b70b65df4c04b2b0": {
-      "method": "ja4",
-      "attempts": 1,
-      "failures": 0,
-      "last_attempt": "2026-11-20T00:43:08.619859962Z",
-      "last_seen": "2026-11-20T00:43:08.619859962Z",
-      "stopped": true,
-      "stop_reason": "no_article_content"
-    },
     "20d370928beba3f045da86d17dd3d9b82465a18b533f06598d6327660eb6c1af": {
       "method": "http",
       "attempts": 1,
@@ -10471,15 +10462,6 @@
       "stopped": true,
       "stop_reason": "no_article_content"
     },
-    "82fe289fe466dcc1d4f71a60b5a7fb88a90a6df5cf719a456eac5a721e5f3552": {
-      "method": "ja4",
-      "attempts": 1,
-      "failures": 0,
-      "last_attempt": "2026-11-20T00:43:08.892033782Z",
-      "last_seen": "2026-11-20T00:43:08.892033782Z",
-      "stopped": true,
-      "stop_reason": "no_article_content"
-    },
     "a461e492a2aeee572762b175b7e85add6c9746fe17f67c1c270d6483e2750f7a": {
       "method": "http",
       "attempts": 1,
@@ -10495,15 +10477,6 @@
       "failures": 0,
       "last_attempt": "2026-12-16T18:25:01.176653954Z",
       "last_seen": "2026-12-16T18:25:01.176653954Z",
-      "stopped": true,
-      "stop_reason": "no_article_content"
-    },
-    "da30645137037f0052cd70ab3b09df0b31abc0303db9422eaa375a651d60b969": {
-      "method": "ja4",
-      "attempts": 1,
-      "failures": 0,
-      "last_attempt": "2026-11-20T00:43:09.170515167Z",
-      "last_seen": "2026-11-20T00:43:09.170515167Z",
       "stopped": true,
       "stop_reason": "no_article_content"
     },
