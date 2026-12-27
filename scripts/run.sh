@@ -81,9 +81,9 @@ exec 4>"$work/replies"
 exec 3<"$work/events"
 post_article() {
   if [[ "$event" == link\ * ]]; then
-    printf '%s' "$link_payload" | base64 --decode | notify_slack -c /dev/null -snippet -snippet-type text -filename "$id.txt"
+    printf '%s' "$link_payload" | base64 --decode | notify_slack -c /dev/null -markdown
   else
-    notify_slack -c /dev/null -snippet -snippet-type markdown -filename "$id.md" <"$output/pending/$id.md"
+    notify_slack -c /dev/null -markdown <"$output/pending/$id.md"
   fi
 }
 while IFS= read -r event <&3; do

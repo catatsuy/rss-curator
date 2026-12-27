@@ -10,7 +10,7 @@
 
 要約は3〜5項目程度の箇条書きとし、何が問題で、どのような技術的な工夫があり、何が分かったのかを伝えます。理解に重要なAPI名、数値、設計理由、制約は残しますが、記事全体の網羅は目指しません。要約に渡す本文は先頭最大48,000バイトとし、長い記事の後半は省略します。
 
-Slackには1記事につき1つのMarkdownファイルを投稿します。タイトルと原文URLを添え、箇条書きで内容を把握し、詳しく知りたいときは原文を参照できる形にします。原文にない情報は補わず、画像を解釈していない場合は図の内容を推測しません。
+Slackには1記事につき1つのMarkdownメッセージを直接投稿します。タイトルと原文URLを添え、箇条書きで内容を把握し、詳しく知りたいときは原文を参照できる形にします。原文にない情報は補わず、画像を解釈していない場合は図の内容を推測しません。
 
 ## 実装に必要な処理
 
@@ -169,7 +169,7 @@ PDFはタイトルとURLだけを通知します。本文のダウンロード�
 
 ## 構成と状態管理
 
-日常の実行はGitHub Actionsで行います。Goが記事の取得と要約を担当し、`scripts/run.sh`が記事ごとのSlack投稿と状態の永続化を担当します。Slack投稿には[notify_slack](https://github.com/catatsuy/notify_slack)を使います。Actionsでは最新ReleaseのLinux向けバイナリを取得して配置します。
+日常の実行はGitHub Actionsで行います。Goが記事の取得と要約を担当し、`scripts/run.sh`が記事ごとのSlack投稿と状態の永続化を担当します。Slack投稿には[notify_slack](https://github.com/catatsuy/notify_slack)を使います。Actionsでは最新ReleaseのLinux向けバイナリを取得して配置し、`-markdown`（v0.6.0以降）を使用します。
 
 ソースコードと設定は`main`、処理状態は`rss-state`ブランチに置きます。個人利用の規模に合わせ、状態はJSONファイルで管理します。
 
@@ -284,7 +284,7 @@ OpenAI Platformで**同じ`rss-summarizer` Project**を選び、**Analytics → 
 
 プロンプトを非公開にしたい場合は、任意で`INTEREST_PROMPT`と`SUMMARY_PROMPT`をSecretsに登録すると、リポジトリのファイルより優先されます。
 
-Slack AppのBot Tokenに`files:write`を付与し、アプリをワークスペースへインストールして非公開チャンネルへ招待してください。投稿先にはチャンネル名ではなく、チャンネル詳細から取得したIDを設定します。
+Slack AppのBot Tokenに`chat:write`を付与し、アプリをワークスペースへインストールして非公開チャンネルへ招待してください。既存のスニペット投稿用アプリを使う場合は、`chat:write`を追加して再インストールしてください。投稿先にはチャンネル名ではなく、チャンネル詳細から取得したIDを設定します。
 
 Actionsを有効にし、`GITHUB_TOKEN`による`rss-state`へのpushを許可してください。ワークフローには`contents: write`を設定しています。PATは不要です。ブランチ保護規則でpushが拒否される場合は規則を調整してください。
 
@@ -404,7 +404,7 @@ CrawlbaseはAPIのHTTPステータス・`cb_status`・`original_status`のすべ
 
 ## ローカルで使う
 
-`go.mod`に指定されたGoバージョンを用意し、[notify_slackの最新Release](https://github.com/catatsuy/notify_slack/releases/latest)からOS・CPUに対応するバイナリをダウンロードしてPATHへ配置します。
+`go.mod`に指定されたGoバージョンを用意し、[notify_slackの最新Release](https://github.com/catatsuy/notify_slack/releases/latest)からOS・CPUに対応するv0.6.0以降のバイナリをダウンロードしてPATHへ配置します。
 
 ローカル実行でも`OPENAI_API_KEY`を設定します。dry-runでは認証は不要です。
 
@@ -443,8 +443,7 @@ APIキーとプロンプトは不要です。RSSだけを取得して対象候�
 ```bash
 ./rss-curator run -config feeds.json -state state.json -output output/
 
-notify_slack -c /dev/null -snippet -snippet-type markdown \
-  -filename ARTICLE_ID.md < output/pending/ARTICLE_ID.md
+notify_slack -c /dev/null -markdown < output/pending/ARTICLE_ID.md
 # 投稿の終了コードが0だった場合だけ実行する
 ./rss-curator ack -state state.json -id ARTICLE_ID
 ```
