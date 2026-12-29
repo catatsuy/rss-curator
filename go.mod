@@ -3,7 +3,7 @@ module github.com/catatsuy/rss-curator
 go 1.27.2
 
 require (
-	github.com/mackee/go-readability v0.3.1
+	github.com/mackee/go-readability v0.4.0
 	github.com/mmcdole/gofeed/v2 v2.0.1
 	github.com/openai/openai-go/v4 v4.16.1
 	github.com/refraction-networking/utls v1.8.2
