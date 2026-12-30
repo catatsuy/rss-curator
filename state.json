@@ -591,6 +591,7 @@
     "13337a0a209a2100c1b4e4801c5f9d62f2d440f50c526046fb32a30d67f78099": "2026-10-17T05:31:09.446203753Z",
     "1334ad211cf57e376143a499d666be57d356c62d946b9f65d30a8e5a09ca382a": "2026-10-25T01:38:45.135810144Z",
     "1336dcb68a1b1ffceac726ea0045bae564bfe079f5a42061b592ea499957be6a": "2026-11-02T06:09:08.622805795Z",
+    "133df4796f27ff6f3ad0a8e97715b5a9aeebddd0a2f61af4ce6a82f9ae16b03f": "2026-12-30T18:00:34.432561868Z",
     "1342a2f9529b329b8ed5d216ab981ac2d7ba16d68cc1fe614d0a3ad0a16153e1": "2026-11-21T02:48:37.063746129Z",
     "13501995de065b1852c182f4031fcd71ae5f5cbaaf089afd93d895bf9fd31b7b": "2026-12-18T20:50:15.002391196Z",
     "135e11c9a3e611ec38f5ea374be9853297ef17ceee06e79d8aa8c7ba641229d2": "2026-10-17T05:31:14.225152626Z",
@@ -3981,6 +3982,7 @@
     "7db5aa0ebfa7a58c910d1620f01e2e3dfbc9beba0bdfb1839995a52ed2822137": "2026-11-26T19:48:46.617051735Z",
     "7dc607f834c1952ae1b92e22954f4c69d2a33263539eb9054f1208ef8ebcf7d0": "2026-10-25T01:38:45.138150746Z",
     "7dcd611d4bb44714710ec7473c430b26bd441338335b47fa10a119c92bbee201": "2026-11-02T06:13:26.60527363Z",
+    "7dd4713ac15ca918a4a580bfc7db841dd93b4877f631e0d60ffdcf1760dced0b": "2026-12-30T18:00:36.900845217Z",
     "7ddfc29dbfcc6ddf2b27f68d34c9d69672ab4bd4241d80f9b85742316a00bd54": "2026-10-17T05:31:15.558680057Z",
     "7de07df6eee48fa7f2ece3a9d4e23c866b2eeffd7294dedcbead5286acf6b86b": "2026-12-06T10:17:08.953162607Z",
     "7de264af33895c09e61f3af29c71679cf5afb426961561fd394febf9c9966bab": "2026-12-15T09:46:29.415448227Z",
@@ -5402,6 +5404,7 @@
     "aa9410eb81cab367f51e8649e9cfaaba9786a47d1161e3350fb419066a0b5227": "2026-11-08T03:32:16.835396687Z",
     "aa9b8c6508df08955f507d49d88b6ca56d4ac618b13f26a7deb9a4439b8e402f": "2026-10-25T01:38:45.138788341Z",
     "aaa9944b8e482d0a8154d6779563918708d50509a9c0e90c1b646dc5e7ef0b79": "2026-11-08T03:32:16.835297081Z",
+    "aab11ed255cdb8457c9ee4d10571733f2ae9d375ef21acf36e2ac7fc260bfae0": "2026-12-30T18:00:35.837358071Z",
     "aab1b2d4e07b47be1dfd1314f638221967d1889b6b0fcd9b10c2a6389fa48576": "2026-11-21T02:48:37.06373087Z",
     "aab2d4e3838d78436e67a2b30829ed4acf2c2c49cf18c516c95a6f1a76d931c3": "2026-10-17T05:32:08.578386841Z",
     "aaba7ebe3daaeb1ea937bf6cba4405b73a75d75fa3a24eff8ae573589aa9ab02": "2026-10-25T01:38:45.13766153Z",
@@ -10632,6 +10635,15 @@
       "stopped": true,
       "stop_reason": "no_article_content"
     },
+    "133df4796f27ff6f3ad0a8e97715b5a9aeebddd0a2f61af4ce6a82f9ae16b03f": {
+      "method": "http",
+      "attempts": 1,
+      "failures": 0,
+      "last_attempt": "2026-12-30T18:00:34.432561868Z",
+      "last_seen": "2026-12-30T18:00:34.432561868Z",
+      "stopped": true,
+      "stop_reason": "no_article_content"
+    },
     "174236b631f4d8ee4cef09cb9b2642d50a6e507bdea8b8a1d47096df85b5e41d": {
       "method": "http",
       "attempts": 1,
@@ -10704,6 +10716,15 @@
       "stopped": true,
       "stop_reason": "no_article_content"
     },
+    "7dd4713ac15ca918a4a580bfc7db841dd93b4877f631e0d60ffdcf1760dced0b": {
+      "method": "http",
+      "attempts": 1,
+      "failures": 0,
+      "last_attempt": "2026-12-30T18:00:36.900845217Z",
+      "last_seen": "2026-12-30T18:00:36.900845217Z",
+      "stopped": true,
+      "stop_reason": "no_article_content"
+    },
     "8819015e535f2bb283ae07b4048eea5943fad71372ce3fbfac38f5e8b5a95b7e": {
       "method": "http",
       "attempts": 1,
@@ -10728,6 +10749,15 @@
       "failures": 0,
       "last_attempt": "2026-12-15T09:46:28.159209266Z",
       "last_seen": "2026-12-15T09:46:28.159209266Z",
+      "stopped": true,
+      "stop_reason": "no_article_content"
+    },
+    "aab11ed255cdb8457c9ee4d10571733f2ae9d375ef21acf36e2ac7fc260bfae0": {
+      "method": "http",
+      "attempts": 1,
+      "failures": 0,
+      "last_attempt": "2026-12-30T18:00:35.837358071Z",
+      "last_seen": "2026-12-30T18:00:35.837358071Z",
       "stopped": true,
       "stop_reason": "no_article_content"
     },
